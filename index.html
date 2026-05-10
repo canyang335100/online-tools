@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tools - Free Utility Tools</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#4f46e5;--bg:#f0f2f5;--card:#fff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:32px 24px 24px;text-align:center}
+.header h1{font-size:28px;font-weight:800}
+.header p{font-size:14px;opacity:.85;margin-top:4px}
+.nav-wrap{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;white-space:nowrap;padding:0 16px}
+.nav-wrap a{display:inline-block;padding:14px 16px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;border-bottom:2px solid transparent}
+.nav-wrap a:hover,.nav-wrap a.active{color:var(--primary);border-bottom-color:var(--primary)}
+.container{max-width:1200px;margin:0 auto;padding:32px 20px 60px}
+.section{margin-bottom:40px}
+.section h2{font-size:20px;font-weight:700;margin-bottom:16px}
+.section h2 span{font-size:13px;font-weight:400;color:var(--text-muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s;color:var(--text)}
+.card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.card .icon{font-size:28px;margin-bottom:6px}
+.card .name{font-size:13px;font-weight:600}
+.card .desc{font-size:11px;color:var(--text-muted);margin-top:3px}
+.tool-view{display:none}
+.tool-view.active{display:block}
+.tool-view .back{display:inline-flex;align-items:center;gap:6px;color:var(--primary);cursor:pointer;font-size:14px;font-weight:600;margin-bottom:20px}
+.tool-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;max-width:700px}
+.tool-box h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.tool-box .desc{color:var(--text-muted);font-size:14px;margin-bottom:24px}
+.tool-box label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.tool-box textarea,.tool-box input,.tool-box select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;margin-bottom:16px}
+.tool-box textarea:focus,.tool-box input:focus,.tool-box select:focus{outline:0;border-color:var(--primary)}
+.tool-box textarea{min-height:100px;resize:vertical}
+.tool-box .btn{padding:10px 24px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-right:8px;margin-bottom:8px}
+.tool-box .btn:hover{opacity:.9}
+.tool-box .btn-outline{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.tool-box .result{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:12px;font-size:14px;min-height:40px;word-break:break-all;white-space:pre-wrap}
+.tool-box .result .label{font-size:12px;color:var(--text-muted);margin-bottom:4px;font-weight:600}
+.tool-box .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{text-align:center;padding:24px;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tool-box{padding:20px}}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Online Tools</h1>
+<p>Free utility tools &mdash; all work in your browser, no data sent to any server</p>
+</div>
+<div class="nav-wrap" id="navBar">
+<a href="#" class="active" onclick="showGrid()">All Tools</a>
+<a href="#" onclick="scrollToSection('text')">Text</a>
+<a href="#" onclick="scrollToSection('dev')">Dev</a>
+<a href="#" onclick="scrollToSection('math')">Math</a>
+<a href="#" onclick="scrollToSection('convert')">Convert</a>
+<a href="#" onclick="scrollToSection('gen')">Generate</a>
+<a href="#" onclick="scrollToSection('color')">Color</a>
+<a href="#" onclick="scrollToSection('seo')">SEO</a>
+<a href="#" onclick="scrollToSection('date')">Date</a>
+</div>
+<div class="container">
+<div id="gridView">
+<div class="section" id="sec-text"><h2>Text Tools <span>manipulate and analyze text</span></h2><div class="grid" id="grid-text"></div></div>
+<div class="section" id="sec-dev"><h2>Developer Tools <span>encode, format, and debug</span></h2><div class="grid" id="grid-dev"></div></div>
+<div class="section" id="sec-math"><h2>Math &amp; Calculators <span>calculate and convert numbers</span></h2><div class="grid" id="grid-math"></div></div>
+<div class="section" id="sec-convert"><h2>Unit Converters <span>convert between units</span></h2><div class="grid" id="grid-convert"></div></div>
+<div class="section" id="sec-gen"><h2>Generators <span>create passwords, codes, and more</span></h2><div class="grid" id="grid-gen"></div></div>
+<div class="section" id="sec-color"><h2>Color Tools <span>convert and pick colors</span></h2><div class="grid" id="grid-color"></div></div>
+<div class="section" id="sec-seo"><h2>SEO Tools <span>optimize for search engines</span></h2><div class="grid" id="grid-seo"></div></div>
+<div class="section" id="sec-date"><h2>Date &amp; Time Tools <span>calculate and convert dates</span></h2><div class="grid" id="grid-date"></div></div>
+</div>
+<div id="toolView" class="tool-view"></div>
+</div>
+<footer><p>&copy; 2026 Online Tools</p></footer>
+<script>
+// Tool definitions
+const T = {
+wc:{c:"text",i:"W",n:"Word Counter",d:"Count words, characters, sentences",h:'<h2>Word Counter</h2><p class=\"desc\">Count words, characters, sentences.</p><label>Your text</label><textarea id=wIn rows=6></textarea><button class=btn onclick=wc()>Count</button><div class=result id=wR></div>'},
+tr:{c:"text",i:"R",n:"Text Reverser",d:"Reverse text or words",h:'<h2>Text Reverser</h2><label>Text</label><textarea id=tIn rows=4></textarea><div class=row><button class=btn onclick=tr(1)>Reverse Chars</button><button class=btn onclick=tr(0)>Reverse Words</button></div><div class=result id=tR></div>'},
+cc:{c:"text",i:"A",n:"Case Converter",d:"Convert text between cases",h:'<h2>Case Converter</h2><label>Text</label><textarea id=cIn rows=4></textarea><div class=row><button class=btn onclick=cc(1)>UPPER</button><button class=btn onclick=cc(2)>lower</button><button class=btn onclick=cc(3)>Title</button><button class=btn onclick=cc(4)>Sentence</button></div><div class=result id=cR></div>'},
+rd:{c:"text",i:"D",n:"Remove Dupes",d:"Remove duplicate lines",h:'<h2>Remove Duplicate Lines</h2><label>Text</label><textarea id=dIn rows=6></textarea><button class=btn onclick=rd()>Remove Dupes</button><div class=result id=dR></div>'},
+sl:{c:"text",i:"S",n:"Sort Lines",d:"Sort lines A-Z or Z-A",h:'<h2>Sort Lines</h2><label>Lines</label><textarea id=sIn rows=6></textarea><div class=row><button class=btn onclick=sl(1)>Sort A-Z</button><button class=btn onclick=sl(0)>Sort Z-A</button></div><div class=result id=sR></div>'},
+lug:{c:"text",i:"-",n:"Text to Slug",d:"Convert to URL-friendly slug",h:'<h2>Text to Slug</h2><label>Text</label><input id=lIn><button class=btn onclick=lug()>Generate Slug</button><div class=result id=lR></div>'},
+lor:{c:"text",i:"P",n:"Lorem Ipsum",d:"Generate placeholder text",h:'<h2>Lorem Ipsum</h2><label>Paragraphs</label><input id=lIn2 type=number value=3 min=1 max=20><button class=btn onclick=lor()>Generate</button><div class=result id=lR2></div>'},
+jf:{c:"dev",i:"{}",n:"JSON Formatter",d:"Format and validate JSON",h:'<h2>JSON Formatter</h2><label>JSON</label><textarea id=jIn rows=6></textarea><div class=row><button class=btn onclick=jff()>Format</button><button class=btn onclick=jfm()>Minify</button></div><div class=result id=jR></div>'},
+b64:{c:"dev",i:"B",n:"Base64 Codec",d:"Encode/decode Base64",h:'<h2>Base64 Encode/Decode</h2><label>Text or Base64</label><textarea id=bIn rows=4></textarea><div class=row><button class=btn onclick=b6e()>Encode</button><button class=btn onclick=b6d()>Decode</button></div><div class=result id=bR></div>'},
+urlc:{c:"dev",i:"/",n:"URL Codec",d:"Encode/decode URLs",h:'<h2>URL Encode/Decode</h2><label>URL or text</label><textarea id=uIn rows=3></textarea><div class=row><button class=btn onclick=ue()>Encode</button><button class=btn onclick=ud()>Decode</button></div><div class=result id=uR></div>'},
+uuid:{c:"dev",i:"ID",n:"UUID Generator",d:"Generate UUIDs v4",h:'<h2>UUID Generator</h2><label>Count</label><input id=udIn type=number value=1 min=1 max=50><button class=btn onclick=uuid()>Generate</button><div class=result id=udR></div>'},
+ua:{c:"dev",i:"UA",n:"UA Parser",d:"Parse your User Agent",h:'<h2>User Agent Parser</h2><button class=btn onclick=uap()>Parse</button><div class=result id=uR2></div>'},
+pct:{c:"math",i:"%",n:"Percentage Calc",d:"Calculate percentages",h:'<h2>Percentage Calculator</h2><div class=row><div><label>What is</label><input id=pA type=number></div><div><label>% of</label><input id=pB type=number></div></div><button class=btn onclick=pct()>Calculate</button><div class=result id=pR></div>'},
+bmi:{c:"math",i:"BMI",n:"BMI Calculator",d:"Calculate BMI",h:'<h2>BMI Calculator</h2><div class=row><div><label>Weight (kg)</label><input id=bW type=number></div><div><label>Height (cm)</label><input id=bH type=number></div></div><button class=btn onclick=bmi()>Calculate</button><div class=result id=bR2></div>'},
+age:{c:"math",i:"Age",n:"Age Calculator",d:"Calculate exact age",h:'<h2>Age Calculator</h2><label>Date of birth</label><input id=aIn type=date><button class=btn onclick=age()>Calculate</button><div class=result id=aR></div>'},
+disc:{c:"math",i:"$",n:"Discount Calc",d:"Calculate discounts",h:'<h2>Discount Calculator</h2><div class=row><div><label>Price</label><input id=dP type=number step=0.01></div><div><label>Discount %</label><input id=dD type=number></div></div><button class=btn onclick=disc()>Calculate</button><div class=result id=dR2></div>'},
+tip:{c:"math",i:"Tip",n:"Tip Calculator",d:"Calculate tip and split",h:'<h2>Tip Calculator</h2><div class=row><div><label>Bill</label><input id=tB type=number step=0.01></div><div><label>Tip %</label><input id=tP type=number value=15></div></div><label>Split</label><input id=tS type=number value=1 min=1><button class=btn onclick=tip()>Calculate</button><div class=result id=tR2></div>'},
+rng:{c:"math",i:"#",n:"Random Number",d:"Generate random numbers",h:'<h2>Random Number Generator</h2><div class=row><div><label>Min</label><input id=rMin type=number value=1></div><div><label>Max</label><input id=rMax type=number value=100></div></div><label>Count</label><input id=rCo type=number value=1 min=1 max=100><button class=btn onclick=rng()>Generate</button><div class=result id=rR></div>'},
+len:{c:"convert",i:"cm",n:"Length Converter",d:"Convert length units",h:'<h2>Length Converter</h2><div class=row><div><label>Value</label><input id=lV type=number step=any value=1></div><div><label>From</label><select id=lF><option value=m>Meter</option><option value=km>km</option><option value=mi>Mile</option><option value=ft>Foot</option><option value=in>Inch</option></select></div></div><label>To</label><select id=lT><option value=m>Meter</option><option value=km>km</option><option value=mi>Mile</option><option value=ft>Foot</option><option value=in>Inch</option></select><button class=btn onclick=len()>Convert</button><div class=result id=lR3></div>'},
+wei:{c:"convert",i:"kg",n:"Weight Converter",d:"Convert weight units",h:'<h2>Weight Converter</h2><div class=row><div><label>Value</label><input id=wV type=number step=any value=1></div><div><label>From</label><select id=wF><option value=kg>kg</option><option value=g>g</option><option value=lb>lb</option><option value=oz>oz</option></select></div></div><label>To</label><select id=wT><option value=kg>kg</option><option value=g>g</option><option value=lb>lb</option><option value=oz>oz</option></select><button class=btn onclick=wei()>Convert</button><div class=result id=wR2></div>'},
+temp:{c:"convert",i:"T",n:"Temp Converter",d:"Convert temperature",h:'<h2>Temperature Converter</h2><div class=row><div><label>Value</label><input id=tV type=number step=any value=25></div><div><label>From</label><select id=tF><option value=c>Celsius</option><option value=f>Fahrenheit</option><option value=k>Kelvin</option></select></div></div><label>To</label><select id=tT><option value=c>Celsius</option><option value=f>Fahrenheit</option><option value=k>Kelvin</option></select><button class=btn onclick=temp()>Convert</button><div class=result id=tR3></div>'},
+pw:{c:"gen",i:"K",n:"Password Gen",d:"Generate strong passwords",h:'<h2>Password Generator</h2><div class=row><div><label>Length</label><input id=pL type=number value=16 min=4 max=128></div><div><label>Count</label><input id=pC type=number value=3 min=1 max=20></div></div><p style=margin-bottom:16px><label><input type=checkbox id=pU checked> Upper</label> <label><input type=checkbox id=pLo checked> Lower</label> <label><input type=checkbox id=pN checked> Numbers</label> <label><input type=checkbox id=pS checked> Sym</label></p><button class=btn onclick=pw()>Generate</button><div class=result id=pR2></div>'},
+qr:{c:"gen",i:"QR",n:"QR Code Gen",d:"Generate QR codes",h:'<h2>QR Code Generator</h2><label>Text or URL</label><input id=qIn><button class=btn onclick=qr()>Generate</button><div class=result id=qR style=text-align:center;min-height:200px></div>'},
+hx:{c:"color",i:"#",n:"HEX to RGB",d:"Convert HEX to RGB",h:'<h2>HEX to RGB</h2><label>HEX color</label><input id=hIn value=#ff6600><button class=btn onclick=hx()>Convert</button><div class=result id=hR style=font-size:18px;font-weight:600;text-align:center></div>'},
+rgb:{c:"color",i:"RGB",n:"RGB to HEX",d:"Convert RGB to HEX",h:'<h2>RGB to HEX</h2><label>RGB (R,G,B)</label><input id=rIn value=255,102,0><button class=btn onclick=rgb()>Convert</button><div class=result id=rR2 style=font-size:18px;font-weight:600;text-align:center></div>'},
+kd:{c:"seo",i:"%",n:"Keyword Density",d:"Check keyword density",h:'<h2>Keyword Density</h2><label>Text</label><textarea id=kIn rows=6></textarea><button class=btn onclick=kd()>Analyze</button><div class=result id=kR></div>'},
+mt:{c:"seo",i:"M",n:"Meta Tag Gen",d:"Generate meta tags",h:'<h2>Meta Tag Generator</h2><label>Title</label><input id=mT><label>Description</label><textarea id=mD rows=2></textarea><button class=btn onclick=mt()>Generate</button><div class=result id=mR></div>'},
+dd:{c:"date",i:"D",n:"Date Diff",d:"Calculate days between dates",h:'<h2>Date Difference</h2><div class=row><div><label>Start</label><input id=dS type=date></div><div><label>End</label><input id=dE type=date></div></div><button class=btn onclick=dd()>Calculate</button><div class=result id=dR3></div>'},
+ts2:{c:"date",i:"TS",n:"Timestamp Conv",d:"Convert Unix timestamps",h:'<h2>Timestamp Converter</h2><label>Timestamp</label><input id=tS type=number><button class=btn onclick=ts2()>Convert</button><div class=result id=tR4></div>'},
+tz:{c:"date",i:"TZ",n:"Time Zone Conv",d:"Convert between timezones",h:'<h2>Time Zone Converter</h2><div class=row><div><label>Time</label><input id=zT type=time value=12:00></div><div><label>From</label><select id=zF><option value=UTC>UTC</option><option value="America/New_York">EST</option><option value="Asia/Shanghai">CST</option></select></div></div><label>To</label><select id=zTo><option value="America/New_York">EST</option><option value="Asia/Shanghai">CST</option><option value=UTC>UTC</option></select><button class=btn onclick=tz()>Convert</button><div class=result id=zR></div>'}
+};
+
+const C = {text:"Text Tools",dev:"Developer Tools",math:"Math & Calculators",convert:"Unit Converters",gen:"Generators",color:"Color Tools",seo:"SEO Tools",date:"Date & Time"};
+
+function renderGrid(){
+  for(const[ck,cn] of Object.entries(C)){
+    const g=document.getElementById("grid-"+ck);if(!g)continue;
+    let h="";
+    for(const[tk,t] of Object.entries(T)){
+      if(t.c!==ck)continue;
+      h+='<div class="card" onclick="openTool(\''+tk+'\')"><div class="icon">'+t.i+'</div><div class="name">'+t.n+'</div><div class="desc">'+t.d+'</div></div>';}
+    g.innerHTML=h;}
+}
+function openTool(k){const t=T[k];if(!t)return;
+  document.getElementById("gridView").style.display="none";
+  const v=document.getElementById("toolView");v.className="tool-view active";
+  v.innerHTML='<a class="back" onclick="showGrid()">\u2190 Back to all tools</a><div class="tool-box">'+t.h+'</div>';window.scrollTo({top:0});}
+function showGrid(){document.getElementById("gridView").style.display="block";document.getElementById("toolView").className="tool-view";document.getElementById("toolView").innerHTML="";}
+function scrollToSection(s){showGrid();setTimeout(function(){var e=document.getElementById("sec-"+s);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},100)}
+document.addEventListener("DOMContentLoaded",renderGrid);
+
+// Tool functions
+function wc(){var t=document.getElementById("wIn").value;var w=t.trim()?t.trim().split(/\s+/).length:0;document.getElementById("wR").innerHTML="<b>Words:</b> "+w+" | <b>Chars:</b> "+t.length+" | <b>Lines:</b> "+(t.trim()?t.split("\n").length:0);}
+function tr(m){var t=document.getElementById("tIn").value;document.getElementById("tR").innerHTML=m?t.split("").reverse().join(""):t.split(/\s+/).reverse().join(" ");}
+function cc(m){var t=document.getElementById("cIn").value;if(m==1)r=t.toUpperCase();else if(m==2)r=t.toLowerCase();else if(m==3)r=t.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()});else r=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,function(c){return c.toUpperCase()});document.getElementById("cR").innerHTML=r;}
+function rd(){var s=new Set();document.getElementById("dR").innerHTML=document.getElementById("dIn").value.split("\n").filter(function(l){var t=l.trim();if(t&&!s.has(t)){s.add(t);return true}return false}).join("\n");}
+function sl(a){var l=document.getElementById("sIn").value.split("\n").filter(function(l){return l.trim()}).map(function(l){return l.trim()});l.sort(a?undefined:function(a,b){return b.localeCompare(a)});document.getElementById("sR").innerHTML=l.join("\n");}
+function lug(){var t=document.getElementById("lIn").value;document.getElementById("lR").innerHTML=t.toLowerCase().replace(/[^a-z0-9\s-]/g,"").replace(/\s+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");}
+function lor(){var n=parseInt(document.getElementById("lIn2").value)||3,r="";for(var i=0;i<n;i++){r+=i+1+". Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n"}document.getElementById("lR2").innerHTML=r;}
+function jff(){try{var o=JSON.parse(document.getElementById("jIn").value);document.getElementById("jR").innerHTML=JSON.stringify(o,null,2)}catch(e){document.getElementById("jR").innerHTML="Error: "+e.message}}
+function jfm(){try{var o=JSON.parse(document.getElementById("jIn").value);document.getElementById("jR").innerHTML=JSON.stringify(o)}catch(e){document.getElementById("jR").innerHTML="Error: "+e.message}}
+function b6e(){document.getElementById("bR").innerHTML=btoa(unescape(encodeURIComponent(document.getElementById("bIn").value)));}
+function b6d(){try{document.getElementById("bR").innerHTML=decodeURIComponent(escape(atob(document.getElementById("bIn").value)))}catch(e){document.getElementById("bR").innerHTML="Invalid Base64 input"}}
+function ue(){document.getElementById("uR").innerHTML=encodeURIComponent(document.getElementById("uIn").value);}
+function ud(){try{document.getElementById("uR").innerHTML=decodeURIComponent(document.getElementById("uIn").value)}catch(e){document.getElementById("uR").innerHTML="Invalid URL encoding"}}
+function uuid(){var n=parseInt(document.getElementById("udIn").value)||1,r=[];for(var i=0;i<n;i++){r.push("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var m=Math.random()*16|0;return(c==="x"?m:(m&3|8)).toString(16)}))}document.getElementById("udR").innerHTML=r.join("\n")}
+function uap(){document.getElementById("uR2").innerHTML=navigator.userAgent}
+function pct(){var a=parseFloat(document.getElementById("pA").value)||0,b=parseFloat(document.getElementById("pB").value)||0;document.getElementById("pR").innerHTML=a+"% of "+b+" = <b>"+((a/100)*b).toFixed(2)+"</b>"}
+function bmi(){var w=parseFloat(document.getElementById("bW").value)||0,h=(parseFloat(document.getElementById("bH").value)||0)/100;if(!h)return;var b=(w/(h*h)).toFixed(1);var c=b<18.5?"Underweight":b<25?"Normal":b<30?"Overweight":"Obese";document.getElementById("bR2").innerHTML="BMI: <b>"+b+"</b> ("+c+")"}
+function age(){var b=new Date(document.getElementById("aIn").value);if(!b.getTime())return;var n=new Date(),y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById("aR").innerHTML=y+" years, "+m+" months, "+d+" days"}
+function disc(){var p=parseFloat(document.getElementById("dP").value)||0,d=parseFloat(document.getElementById("dD").value)||0;document.getElementById("dR2").innerHTML="Save: <b>$"+(p*d/100).toFixed(2)+"</b> | Pay: <b>$"+(p-p*d/100).toFixed(2)+"</b>"}
+function tip(){var b=parseFloat(document.getElementById("tB").value)||0,p=parseFloat(document.getElementById("tP").value)||0,s=parseInt(document.getElementById("tS").value)||1;var t=b*p/100;document.getElementById("tR2").innerHTML="Tip: $"+t.toFixed(2)+" | Total: $"+(b+t).toFixed(2)+" | Each: <b>$"+((b+t)/s).toFixed(2)+"</b>"}
+function rng(){var mi=parseInt(document.getElementById("rMin").value)||0,ma=parseInt(document.getElementById("rMax").value)||100,c=parseInt(document.getElementById("rCo").value)||1,r=[];for(var i=0;i<c;i++)r.push(Math.floor(Math.random()*(ma-mi+1))+mi);document.getElementById("rR").innerHTML=r.join(", ")}
+function len(){var v=parseFloat(document.getElementById("lV").value)||0,f=document.getElementById("lF").value,t=document.getElementById("lT").value;var L={m:1,km:1000,mi:1609.344,ft:0.3048,in:0.0254};document.getElementById("lR3").innerHTML="<b>"+(v*L[f]/L[t]).toFixed(4)+"</b> "+t}
+function wei(){var v=parseFloat(document.getElementById("wV").value)||0,f=document.getElementById("wF").value,t=document.getElementById("wT").value;var W={kg:1,g:0.001,lb:0.453592,oz:0.0283495};document.getElementById("wR2").innerHTML="<b>"+(v*W[f]/W[t]).toFixed(4)+"</b> "+t}
+function temp(){var v=parseFloat(document.getElementById("tV").value)||0,f=document.getElementById("tF").value,t=document.getElementById("tT").value,c;if(f=="c")c=v;else if(f=="f")c=(v-32)*5/9;else c=v-273.15;var r;if(t=="c")r=c;else if(t=="f")r=c*9/5+32;else r=c+273.15;document.getElementById("tR3").innerHTML="<b>"+r.toFixed(2)+"</b>"}
+function pw(){var l=parseInt(document.getElementById("pL").value)||16,c=parseInt(document.getElementById("pC").value)||1,cs="";if(document.getElementById("pU").checked)cs+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";if(document.getElementById("pLo").checked)cs+="abcdefghijklmnopqrstuvwxyz";if(document.getElementById("pN").checked)cs+="0123456789";if(document.getElementById("pS").checked)cs+="!@#$%^&*()_+-=[]{}|;:,.<>?";if(!cs){document.getElementById("pR2").innerHTML="Select at least one type.";return}var r=[];for(var j=0;j<c;j++){var p="";for(var i=0;i<l;i++)p+=cs[Math.floor(Math.random()*cs.length)];r.push(p)}document.getElementById("pR2").innerHTML=r.join("\n")}
+function qr(){var v=document.getElementById("qIn").value;if(!v){document.getElementById("qR").innerHTML="Enter text or URL.";return}document.getElementById("qR").innerHTML='<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(v)+'" alt="QR" style="margin-top:8px">'}
+function hx(){var h=document.getElementById("hIn").value.replace("#","");if(h.length!=6){document.getElementById("hR").innerHTML="Invalid HEX";return}var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);document.getElementById("hR").innerHTML='<span style="display:inline-block;width:32px;height:32px;border-radius:6px;background:#'+h+';margin-right:8px;vertical-align:middle"></span> RGB: '+r+", "+g+", "+b}
+function rgb(){var p=document.getElementById("rIn").value.split(",").map(function(s){return parseInt(s.trim())});if(p.length<3||p.some(isNaN)){document.getElementById("rR2").innerHTML="Invalid RGB. Use R,G,B";return}var h="#"+p.map(function(n){return Math.min(255,Math.max(0,n)).toString(16).padStart(2,"0")}).join("");document.getElementById("rR2").innerHTML='<span style="display:inline-block;width:32px;height:32px;border-radius:6px;background:'+h+';margin-right:8px;vertical-align:middle"></span> HEX: '+h}
+function kd(){var t=document.getElementById("kIn").value.toLowerCase().replace(/[^a-z\s]/g,""),w=t.split(/\s+/).filter(function(w){return w.length>2}),f={};w.forEach(function(x){f[x]=(f[x]||0)+1});var s=Object.entries(f).sort(function(a,b){return b[1]-a[1]}).slice(0,15);var h="<b>Top keywords ("+w.length+" words)</b><table width=100%>";s.forEach(function(x){h+="<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+(x[1]/w.length*100).toFixed(1)+"%</td></tr>"});document.getElementById("kR").innerHTML=h+"</table>"}
+function mt(){var t=document.getElementById("mT").value,d=document.getElementById("mD").value,h="<title>"+t+"</title>\n<meta name='description' content='"+d+"'>";document.getElementById("mR").innerHTML=h}
+function dd(){var s=new Date(document.getElementById("dS").value),e=new Date(document.getElementById("dE").value);if(!s.getTime()||!e.getTime()){document.getElementById("dR3").innerHTML="Select both dates.";return}var d=Math.abs(e-s)/(86400000);document.getElementById("dR3").innerHTML="<b>"+d+"</b> days (<b>"+(d/7).toFixed(1)+"</b> weeks)"}
+function ts2(){var ts=parseInt(document.getElementById("tS").value);if(!ts){document.getElementById("tR4").innerHTML="Enter timestamp.";return}document.getElementById("tR4").innerHTML=new Date(ts*1000).toLocaleString()}
+function tz(){var t=document.getElementById("zT").value||"12:00",f=document.getElementById("zF").value,to=document.getElementById("zTo").value;var d=new Date("2026-01-01T"+t+":00");document.getElementById("zR").innerHTML=d.toLocaleString("en-US",{timeZone:to,hour:"2-digit",minute:"2-digit"})+" ("+to.replace("_"," ")+")"}
+</script>
+</body>
+</html>
